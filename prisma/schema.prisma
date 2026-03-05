@@ -19,9 +19,51 @@ model User {
   role      Role     @default(USER) 
   createdAt DateTime @default(now())     
   updatedAt DateTime @updatedAt 
+
+  receipts  Receipt[]
 }
 
 enum Role {
   USER
   ADMIN
+}
+
+
+model Receipt {
+  id          String        @id @default(uuid())
+  storeName   String
+  date        DateTime?     
+  totalAmount Float
+  createdAt   DateTime      @default(now())
+  
+  items       ReceiptItem[]
+  
+  userId      String?
+  user        User?         @relation(fields: [userId], references: [id])
+  @@map("receipts")
+}
+
+model ReceiptItem {
+  id        String   @id @default(uuid())
+  name      String
+  price     Float
+  quantity  Float
+  unit      String   @default("pc")
+  
+  receiptId String
+  receipt   Receipt  @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+
+  tags      Tag[]   @relation("ItemTags")
+
+  @@map("receipt_items")
+}
+
+model Tag {
+  id    String @id @default(uuid())
+  name  String
+  userId String
+  
+  items ReceiptItem[] @relation("ItemTags")
+  @@unique([name, userId])
+  @@map("tags")
 }

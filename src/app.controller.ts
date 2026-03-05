@@ -1,6 +1,7 @@
 import { Controller, Get, InternalServerErrorException } from '@nestjs/common';
 import { AppService } from './app.service';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import 'multer';
 
 @Controller()
 export class AppController {
